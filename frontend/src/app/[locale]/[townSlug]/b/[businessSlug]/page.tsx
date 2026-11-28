@@ -83,7 +83,7 @@ export default async function BusinessProfilePage({
     const desc = pickLocalized(
       liveBiz.short_description_en ?? "",
       liveBiz.short_description_te ?? undefined,
-      locale,
+      locale
     );
     const townName = pickLocalized(town.nameEn, town.nameTe, locale);
     const base = `/${locale}/${townSlug}`;
@@ -118,72 +118,72 @@ export default async function BusinessProfilePage({
             />
           )}
           <div className="p-6 space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
-            {logoUrl ? (
-              <img
-                src={logoUrl}
-                alt={`${name} logo`}
-                className="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-white object-cover"
-              />
-            ) : (
-              <span
-                aria-hidden="true"
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-xl font-bold tracking-wide text-primary"
-              >
-                {initials}
-              </span>
-            )}
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-slate-900">{name}</h1>
-              {liveBiz.is_verified && (
-                <Badge variant="verified">
-                  <BadgeCheck className="h-3.5 w-3.5" /> Verified
-                </Badge>
+            <div className="flex flex-wrap items-center gap-3">
+              {logoUrl ? (
+                <img
+                  src={logoUrl}
+                  alt={`${name} logo`}
+                  className="h-16 w-16 shrink-0 rounded-xl border border-slate-200 bg-white object-cover"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-xl font-bold tracking-wide text-primary"
+                >
+                  {initials}
+                </span>
               )}
-              {liveBiz.price_range && (
-                <Badge variant="outline" className="capitalize">
-                  {liveBiz.price_range}
-                </Badge>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-bold text-slate-900">{name}</h1>
+                {liveBiz.is_verified && (
+                  <Badge variant="verified">
+                    <BadgeCheck className="h-3.5 w-3.5" /> Verified
+                  </Badge>
+                )}
+                {liveBiz.price_range && (
+                  <Badge variant="outline" className="capitalize">
+                    {liveBiz.price_range}
+                  </Badge>
+                )}
+              </div>
+            </div>
+            {desc && <p className="text-sm text-slate-700">{desc}</p>}
+            {(liveBiz.address_line_en || liveBiz.landmark_en) && (
+              <p className="flex items-center gap-1.5 text-sm text-slate-600">
+                <MapPin className="h-4 w-4 text-teal-600" />
+                {[liveBiz.address_line_en, liveBiz.landmark_en].filter(Boolean).join(" · ")}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-2 pt-2">
+              {liveBiz.primary_phone && (
+                <a
+                  href={`tel:${liveBiz.primary_phone}`}
+                  className={buttonVariants({ variant: "default", size: "sm" })}
+                >
+                  <Phone className="mr-1.5 h-4 w-4" /> Call {liveBiz.primary_phone}
+                </a>
+              )}
+              {liveBiz.whatsapp_phone && (
+                <a
+                  href={`https://wa.me/${liveBiz.whatsapp_phone.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  <MessageCircle className="mr-1.5 h-4 w-4" /> WhatsApp
+                </a>
+              )}
+              {liveBiz.website_url && (
+                <a
+                  href={liveBiz.website_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  <ExternalLink className="mr-1.5 h-4 w-4" /> Website
+                </a>
               )}
             </div>
-          </div>
-          {desc && <p className="text-sm text-slate-700">{desc}</p>}
-          {(liveBiz.address_line_en || liveBiz.landmark_en) && (
-            <p className="flex items-center gap-1.5 text-sm text-slate-600">
-              <MapPin className="h-4 w-4 text-teal-600" />
-              {[liveBiz.address_line_en, liveBiz.landmark_en].filter(Boolean).join(" · ")}
-            </p>
-          )}
-          <div className="flex flex-wrap gap-2 pt-2">
-            {liveBiz.primary_phone && (
-              <a
-                href={`tel:${liveBiz.primary_phone}`}
-                className={buttonVariants({ variant: "default", size: "sm" })}
-              >
-                <Phone className="mr-1.5 h-4 w-4" /> Call {liveBiz.primary_phone}
-              </a>
-            )}
-            {liveBiz.whatsapp_phone && (
-              <a
-                href={`https://wa.me/${liveBiz.whatsapp_phone.replace(/\D/g, "")}`}
-                target="_blank"
-                rel="noreferrer"
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                <MessageCircle className="mr-1.5 h-4 w-4" /> WhatsApp
-              </a>
-            )}
-            {liveBiz.website_url && (
-              <a
-                href={liveBiz.website_url}
-                target="_blank"
-                rel="noreferrer"
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                <ExternalLink className="mr-1.5 h-4 w-4" /> Website
-              </a>
-            )}
-          </div>
           </div>
         </Card>
 
@@ -290,9 +290,7 @@ export default async function BusinessProfilePage({
                   <p className="font-semibold text-slate-900">
                     {pickLocalized(o.title_en, o.title_te ?? o.title_en, locale)}
                   </p>
-                  {o.description_en && (
-                    <p className="text-xs text-slate-600">{o.description_en}</p>
-                  )}
+                  {o.description_en && <p className="text-xs text-slate-600">{o.description_en}</p>}
                 </li>
               ))}
             </ul>

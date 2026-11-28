@@ -78,7 +78,13 @@ export interface LiveBusinessProfile {
   attributes: Record<string, unknown>;
   is_verified: boolean;
   completeness_score: number;
-  categories: Array<{ id: string; slug: string; name_en: string; name_te: string | null; is_primary: boolean }>;
+  categories: Array<{
+    id: string;
+    slug: string;
+    name_en: string;
+    name_te: string | null;
+    is_primary: boolean;
+  }>;
   catalog_items: Array<{
     id: string;
     item_type: string;
@@ -96,7 +102,13 @@ export interface LiveBusinessProfile {
   }>;
   tags: Array<{ slug: string; name_en: string; name_te: string | null }>;
   media?: Array<{ id: string; media_type: string; storage_key: string; is_cover: boolean }>;
-  offers: Array<{ id: string; title_en: string; title_te: string | null; description_en: string | null; ends_at: string }>;
+  offers: Array<{
+    id: string;
+    title_en: string;
+    title_te: string | null;
+    description_en: string | null;
+    ends_at: string;
+  }>;
 }
 
 export async function fetchLiveTowns(): Promise<LiveTown[]> {
@@ -157,7 +169,7 @@ export async function fetchLiveCategoryTree(townSlug: string): Promise<LiveCateg
   try {
     const res = await apiFetch<LiveCategoryNode[]>(
       `/towns/${encodeURIComponent(townSlug)}/categories/tree`,
-      { cache: "no-store" },
+      { cache: "no-store" }
     );
     return res.data;
   } catch {
@@ -167,12 +179,12 @@ export async function fetchLiveCategoryTree(townSlug: string): Promise<LiveCateg
 
 export async function fetchLiveBusinessProfile(
   townSlug: string,
-  businessSlug: string,
+  businessSlug: string
 ): Promise<LiveBusinessProfile | null> {
   try {
     const res = await apiFetch<LiveBusinessProfile>(
       `/towns/${encodeURIComponent(townSlug)}/businesses/${encodeURIComponent(businessSlug)}`,
-      { cache: "no-store" },
+      { cache: "no-store" }
     );
     return res.data;
   } catch {
@@ -204,7 +216,7 @@ export function liveCategoryToDemoCategory(c: LiveCategoryNode): DemoCategory {
 export function liveResultToCardBusiness(
   item: LiveSearchResultItem,
   townSlug: string,
-  areaSlugById?: Record<string, string>,
+  areaSlugById?: Record<string, string>
 ): DemoBusiness {
   return {
     slug: item.slug,
@@ -295,7 +307,7 @@ export async function searchTownLive(
     sort?: string;
     page?: number;
     pageSize?: number;
-  },
+  }
 ): Promise<LiveSearchResponse | null> {
   const qs = new URLSearchParams();
   if (params.q?.trim()) qs.set("q", params.q.trim());
@@ -310,7 +322,7 @@ export async function searchTownLive(
   try {
     const res = await apiFetch<LiveSearchResponse>(
       `/towns/${encodeURIComponent(townSlug)}/search?${qs.toString()}`,
-      { cache: "no-store" },
+      { cache: "no-store" }
     );
     return res.data;
   } catch {
@@ -338,7 +350,7 @@ export async function searchTownAI(
     query: string;
     page?: number;
     pageSize?: number;
-  },
+  }
 ): Promise<LiveAISearchResponse | null> {
   try {
     const res = await apiFetch<LiveAISearchResponse>(
@@ -351,7 +363,7 @@ export async function searchTownAI(
           page_size: params.pageSize ?? 12,
         }),
         cache: "no-store",
-      },
+      }
     );
     return res.data;
   } catch {

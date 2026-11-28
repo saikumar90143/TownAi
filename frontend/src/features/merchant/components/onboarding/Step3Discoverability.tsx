@@ -79,7 +79,7 @@ export function Step3Discoverability({
     const norm = cleaned.toLowerCase();
     const dupInSuggested = values.suggestedTags.some((t) => t.nameEn.trim().toLowerCase() === norm);
     const dupInCategory = suggestedCategoryTags.some(
-      (t) => values.selectedTagIds.includes(t.id) && t.name_en.trim().toLowerCase() === norm,
+      (t) => values.selectedTagIds.includes(t.id) && t.name_en.trim().toLowerCase() === norm
     );
     if (dupInSuggested || dupInCategory) {
       setError("This keyword is already added.");
@@ -150,7 +150,7 @@ export function Step3Discoverability({
                     setValues((p) => ({
                       ...p,
                       services: p.services.map((s, i) =>
-                        i === idx ? { ...s, nameEn: e.target.value } : s,
+                        i === idx ? { ...s, nameEn: e.target.value } : s
                       ),
                     }))
                   }
@@ -163,7 +163,7 @@ export function Step3Discoverability({
                     setValues((p) => ({
                       ...p,
                       services: p.services.map((s, i) =>
-                        i === idx ? { ...s, nameTe: e.target.value } : s,
+                        i === idx ? { ...s, nameTe: e.target.value } : s
                       ),
                     }))
                   }
@@ -178,7 +178,7 @@ export function Step3Discoverability({
                     setValues((p) => ({
                       ...p,
                       services: p.services.map((s, i) =>
-                        i === idx ? { ...s, priceRupees: e.target.value } : s,
+                        i === idx ? { ...s, priceRupees: e.target.value } : s
                       ),
                     }))
                   }
@@ -237,7 +237,7 @@ export function Step3Discoverability({
                     setValues((p) => ({
                       ...p,
                       specialties: p.specialties.map((s, i) =>
-                        i === idx ? { ...s, nameEn: e.target.value } : s,
+                        i === idx ? { ...s, nameEn: e.target.value } : s
                       ),
                     }))
                   }
@@ -250,7 +250,7 @@ export function Step3Discoverability({
                     setValues((p) => ({
                       ...p,
                       specialties: p.specialties.map((s, i) =>
-                        i === idx ? { ...s, nameTe: e.target.value } : s,
+                        i === idx ? { ...s, nameTe: e.target.value } : s
                       ),
                     }))
                   }
@@ -265,7 +265,7 @@ export function Step3Discoverability({
                     setValues((p) => ({
                       ...p,
                       specialties: p.specialties.map((s, i) =>
-                        i === idx ? { ...s, priceRupees: e.target.value } : s,
+                        i === idx ? { ...s, priceRupees: e.target.value } : s
                       ),
                     }))
                   }

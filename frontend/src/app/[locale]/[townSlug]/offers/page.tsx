@@ -65,9 +65,7 @@ export default async function OffersPage({
   const dict = getDictionary(locale);
   const liveCats = town.isLive ? await fetchLiveCategoryTree(townSlug) : [];
   const categories =
-    town.isLive && liveCats.length > 0
-      ? liveCats.map(liveCategoryToDemoCategory)
-      : DEMO_CATEGORIES;
+    town.isLive && liveCats.length > 0 ? liveCats.map(liveCategoryToDemoCategory) : DEMO_CATEGORIES;
   const offers = town.isLive ? [] : getOffersForTown(townSlug, sp.category);
   const offersPath = `/${locale}/${townSlug}/offers`;
 

@@ -18,7 +18,7 @@ describe("Business Onboarding 4-Step Wizard", () => {
         onSelectStep={onSelect}
       >
         <div>Step body</div>
-      </WizardShell>,
+      </WizardShell>
     );
     expect(screen.getByText(/Continue Registration: Demo Bakery/)).toBeInTheDocument();
     expect(screen.getByText(/Profile Completeness: 50%/)).toBeInTheDocument();
@@ -48,7 +48,7 @@ describe("Business Onboarding 4-Step Wizard", () => {
           email: "owner@example.com",
         }}
         onSave={onSave}
-      />,
+      />
     );
 
     // Toggle secondary category "Cafes"
@@ -58,7 +58,7 @@ describe("Business Onboarding 4-Step Wizard", () => {
       expect.objectContaining({
         primaryCategoryId: "c1",
         secondaryCategoryIds: ["c2"],
-      }),
+      })
     );
   });
 
@@ -88,7 +88,7 @@ describe("Business Onboarding 4-Step Wizard", () => {
         }}
         onBack={vi.fn()}
         onSave={onSave}
-      />,
+      />
     );
 
     const input = screen.getByPlaceholderText(/Suggest keyword/i);
@@ -132,9 +132,11 @@ describe("Business Onboarding 4-Step Wizard", () => {
         onMediaChanged={vi.fn().mockResolvedValue(undefined)}
         onBack={vi.fn()}
         onSave={vi.fn().mockResolvedValue(undefined)}
-      />,
+      />
     );
     expect(screen.getByText(/Home Delivery/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Submit for Moderator Review/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Submit for Moderator Review/i })
+    ).toBeInTheDocument();
   });
 });

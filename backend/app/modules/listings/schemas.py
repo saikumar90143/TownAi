@@ -43,7 +43,9 @@ def _opt_phone(v: str | None) -> str | None:
     elif re.fullmatch(r"91[6-9]\d{9}", cleaned):
         cleaned = f"+{cleaned}"
     if not E164_RE.match(cleaned):
-        raise ValueError("Enter a valid 10-digit mobile number or E.164 format (e.g., +919876543210).")
+        raise ValueError(
+            "Enter a valid 10-digit mobile number or E.164 format (e.g., +919876543210)."
+        )
     return cleaned
 
 

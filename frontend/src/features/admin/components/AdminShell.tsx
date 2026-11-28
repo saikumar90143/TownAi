@@ -310,7 +310,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                       "inline-flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       active
                         ? "bg-slate-900 text-white"
-                        : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                        : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

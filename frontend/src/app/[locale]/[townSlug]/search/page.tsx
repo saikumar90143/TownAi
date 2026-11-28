@@ -19,7 +19,11 @@ import {
   searchTownLive,
   type ResolvedTown,
 } from "@/features/discovery/api";
-import { getAreasForTown, searchTownBusinesses, type DemoArea } from "@/features/discovery/demo-data";
+import {
+  getAreasForTown,
+  searchTownBusinesses,
+  type DemoArea,
+} from "@/features/discovery/demo-data";
 import { getDictionary, isLocale, pickLocalized, type Locale } from "@/lib/i18n";
 
 const PAGE_SIZE = 12;
@@ -75,7 +79,7 @@ async function SearchResultsStream({
   const dict = getDictionary(locale);
   const requestedPage = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const useAISearch = Boolean(
-    town.isLive && sp.q?.trim() && !sp.category && !sp.area && sp.sort !== "newest",
+    town.isLive && sp.q?.trim() && !sp.category && !sp.area && sp.sort !== "newest"
   );
   const aiRes = useAISearch
     ? await searchTownAI(townSlug, {
@@ -198,7 +202,7 @@ export default async function SearchResultsPage({
       : getAreasForTown(townSlug);
   const areaSlugById = Object.fromEntries(liveAreas.map((a) => [a.id, a.slug]));
   const areaBySlug = Object.fromEntries(
-    areas.map((a) => [a.slug, pickLocalized(a.nameEn, a.nameTe, locale)]),
+    areas.map((a) => [a.slug, pickLocalized(a.nameEn, a.nameTe, locale)])
   );
 
   const suspenseKey = JSON.stringify(sp);

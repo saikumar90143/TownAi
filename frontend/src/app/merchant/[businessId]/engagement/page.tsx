@@ -22,11 +22,7 @@ interface BusinessFunnelSummary {
   total_events: number;
 }
 
-export default function EngagementPage({
-  params,
-}: {
-  params: Promise<{ businessId: string }>;
-}) {
+export default function EngagementPage({ params }: { params: Promise<{ businessId: string }> }) {
   const { businessId } = use(params);
   const [summary, setSummary] = useState<BusinessFunnelSummary | null>(null);
   const [days, setDays] = useState<number>(30);
@@ -34,9 +30,7 @@ export default function EngagementPage({
 
   useEffect(() => {
     setError(null);
-    merchantFetch<BusinessFunnelSummary>(
-      `/analytics/businesses/${businessId}/summary?days=${days}`,
-    )
+    merchantFetch<BusinessFunnelSummary>(`/analytics/businesses/${businessId}/summary?days=${days}`)
       .then(setSummary)
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load analytics."));
   }, [businessId, days]);

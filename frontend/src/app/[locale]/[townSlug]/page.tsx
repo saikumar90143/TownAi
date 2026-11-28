@@ -56,9 +56,7 @@ export default async function TownHomePage({
     : null;
 
   const categoriesToShow =
-    town.isLive && liveCats.length > 0
-      ? liveCats.map(liveCategoryToDemoCategory)
-      : DEMO_CATEGORIES;
+    town.isLive && liveCats.length > 0 ? liveCats.map(liveCategoryToDemoCategory) : DEMO_CATEGORIES;
 
   const categoryCounts =
     town.isLive && liveCats.length > 0
@@ -68,15 +66,13 @@ export default async function TownHomePage({
   const liveCardBusinesses =
     town.isLive && liveSearch
       ? [...liveSearch.sponsored_results, ...liveSearch.organic_results].map((item) =>
-          liveResultToCardBusiness(item, townSlug, areaSlugById),
+          liveResultToCardBusiness(item, townSlug, areaSlugById)
         )
       : null;
 
   const allTownBusinesses = liveCardBusinesses ?? searchTownBusinesses(townSlug, {});
   const popularBusinesses = (
-    liveCardBusinesses
-      ? liveCardBusinesses
-      : allTownBusinesses.filter((b) => b.isPopular)
+    liveCardBusinesses ? liveCardBusinesses : allTownBusinesses.filter((b) => b.isPopular)
   ).slice(0, 6);
   const recentBusinesses = (
     liveCardBusinesses ?? searchTownBusinesses(townSlug, { sort: "newest" })

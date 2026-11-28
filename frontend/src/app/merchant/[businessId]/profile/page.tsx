@@ -58,7 +58,9 @@ export default function BusinessProfileEditorPage({
         }),
       });
       setAreas((prev) =>
-        prev.some((a) => a.id === created.id) ? prev : [...prev, created].sort((a, b) => a.name_en.localeCompare(b.name_en)),
+        prev.some((a) => a.id === created.id)
+          ? prev
+          : [...prev, created].sort((a, b) => a.name_en.localeCompare(b.name_en))
       );
       setBiz({ ...biz, area_id: created.id });
       setNewAreaName("");

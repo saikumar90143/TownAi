@@ -84,7 +84,9 @@ export function TagModerationPanel() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Add Approved Search Tag</CardTitle>
-          <CardDescription>Immediately available for businesses to pick during onboarding.</CardDescription>
+          <CardDescription>
+            Immediately available for businesses to pick during onboarding.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={(e) => void handleCreate(e)} className="grid gap-3 sm:grid-cols-4">

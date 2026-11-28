@@ -6,7 +6,7 @@ import { SponsoredResultsSection } from "@/features/discovery/components/Sponsor
 describe("SponsoredResultsSection", () => {
   it("renders nothing when there are no active sponsored placements (never fabricates slots)", () => {
     const { container } = render(
-      <SponsoredResultsSection items={[]} locale="en" townSlug="jangaon" />,
+      <SponsoredResultsSection items={[]} locale="en" townSlug="jangaon" />
     );
     expect(container.firstChild).toBeNull();
   });
@@ -45,7 +45,7 @@ describe("SponsoredResultsSection", () => {
             updated_at: new Date().toISOString(),
           },
         ]}
-      />,
+      />
     );
 
     expect(screen.getByText("Sponsored Results")).toBeInTheDocument();

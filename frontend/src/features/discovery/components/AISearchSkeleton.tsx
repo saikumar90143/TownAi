@@ -42,10 +42,7 @@ export function AISearchSkeleton({ query }: AISearchSkeletonProps) {
       {/* Skeleton Business Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-xs"
-          >
+          <div key={i} className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-xs">
             <div className="flex gap-2">
               <div className="h-5 w-16 animate-pulse rounded-full bg-muted" />
               <div className="h-5 w-14 animate-pulse rounded-full bg-muted" />

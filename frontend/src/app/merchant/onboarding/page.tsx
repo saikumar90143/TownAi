@@ -104,7 +104,7 @@ export default function BusinessOnboardingPage() {
   const loadDraftById = useCallback(
     async (businessId: string, preferredStep?: number | null) => {
       const state = await merchantFetch<OnboardingStateResponse>(
-        `/businesses/${businessId}/onboarding`,
+        `/businesses/${businessId}/onboarding`
       );
       setOnboarding(state);
       const savedStep = Math.min(Math.max(state.business.onboarding_step ?? 1, 1), 4);
@@ -113,7 +113,7 @@ export default function BusinessOnboardingPage() {
       setCurrentStep(nextStep);
       syncUrl(state.business.id, nextStep);
     },
-    [syncUrl],
+    [syncUrl]
   );
 
   useEffect(() => {
@@ -304,7 +304,7 @@ export default function BusinessOnboardingPage() {
               primary_phone: vals.primaryPhone.trim() || null,
               email: vals.email.trim() || null,
             }),
-          },
+          }
         );
         setOnboarding(updated);
         setCurrentStep(2);
@@ -340,7 +340,7 @@ export default function BusinessOnboardingPage() {
                 notes: sa.notes.trim() || null,
               })),
           }),
-        },
+        }
       );
       setOnboarding(updated);
       setCurrentStep(3);
@@ -382,7 +382,7 @@ export default function BusinessOnboardingPage() {
                 price_paise: s.priceRupees ? Math.round(Number(s.priceRupees) * 100) : null,
               })),
           }),
-        },
+        }
       );
       setOnboarding(updated);
       setCurrentStep(4);
@@ -415,7 +415,7 @@ export default function BusinessOnboardingPage() {
             payment_methods: vals.paymentMethods,
             attributes: vals.attributes,
           }),
-        },
+        }
       );
       setOnboarding(updated);
 
@@ -565,7 +565,9 @@ export default function BusinessOnboardingPage() {
     );
   }
 
-  const maxReachedStep = onboarding ? Math.max(onboarding.business.onboarding_step ?? 1, currentStep) : 1;
+  const maxReachedStep = onboarding
+    ? Math.max(onboarding.business.onboarding_step ?? 1, currentStep)
+    : 1;
 
   return (
     <WizardShell
@@ -640,7 +642,9 @@ export default function BusinessOnboardingPage() {
             nameTe: onboarding?.business.name_te || "",
             shortDescriptionEn: onboarding?.business.short_description_en || "",
             primaryCategoryId:
-              onboarding?.business.primary_category_id || onboarding?.business.category_ids[0] || "",
+              onboarding?.business.primary_category_id ||
+              onboarding?.business.category_ids[0] ||
+              "",
             secondaryCategoryIds: onboarding?.business.secondary_category_ids || [],
             primaryPhone: onboarding?.business.primary_phone || "",
             email: onboarding?.business.email || "",

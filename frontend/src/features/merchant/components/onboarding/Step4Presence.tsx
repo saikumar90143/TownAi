@@ -198,9 +198,7 @@ export function Step4Presence({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Website URL
-              </label>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">Website URL</label>
               <Input
                 value={values.websiteUrl}
                 onChange={(e) => setValues((p) => ({ ...p, websiteUrl: e.target.value }))}
@@ -336,7 +334,7 @@ export function Step4Presence({
                           onChange={(e) =>
                             setAttr(
                               attr.key,
-                              e.target.value === "" ? undefined : Number(e.target.value),
+                              e.target.value === "" ? undefined : Number(e.target.value)
                             )
                           }
                         />

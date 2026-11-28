@@ -77,7 +77,7 @@ export function BusinessApprovalsPanel() {
       setMessage(
         decision === "approve"
           ? "Business approved and published! It is now eligible for search and sponsored placements."
-          : "Business rejected and returned to draft.",
+          : "Business rejected and returned to draft."
       );
       await load();
     } catch (err) {

@@ -75,13 +75,13 @@ export default function MerchantPortalIndexPage() {
     try {
       const normalized = normalizePhone(phone);
       setPhone(normalized);
-      const res = await merchantFetch<{ expires_in_seconds?: number; dev_otp_code?: string | null }>(
-        "/auth/otp/request",
-        {
-          method: "POST",
-          body: JSON.stringify({ phone_e164: normalized }),
-        },
-      );
+      const res = await merchantFetch<{
+        expires_in_seconds?: number;
+        dev_otp_code?: string | null;
+      }>("/auth/otp/request", {
+        method: "POST",
+        body: JSON.stringify({ phone_e164: normalized }),
+      });
       setOtpSent(true);
       setSecondsLeft(res.expires_in_seconds ?? 120);
       if (res.dev_otp_code) setDevOtp(res.dev_otp_code);
@@ -184,7 +184,10 @@ export default function MerchantPortalIndexPage() {
                   OTP sent to <span className="font-medium text-foreground">{phone}</span>.{" "}
                   {secondsLeft > 0 ? (
                     <span>
-                      Expires in <strong className="text-foreground">{mm}:{ss}</strong>
+                      Expires in{" "}
+                      <strong className="text-foreground">
+                        {mm}:{ss}
+                      </strong>
                     </span>
                   ) : (
                     <span className="font-medium text-rose-600">OTP expired</span>
@@ -241,7 +244,10 @@ export default function MerchantPortalIndexPage() {
 
             <div className="border-t border-border pt-3 text-center text-xs text-muted-foreground">
               New business owner?{" "}
-              <Link href="/merchant/onboarding" className="font-semibold text-primary hover:underline">
+              <Link
+                href="/merchant/onboarding"
+                className="font-semibold text-primary hover:underline"
+              >
                 Register a new business
               </Link>
             </div>

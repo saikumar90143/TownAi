@@ -51,7 +51,7 @@ export default async function TownMapPage({
   const businesses =
     town.isLive && liveSearch
       ? [...liveSearch.sponsored_results, ...liveSearch.organic_results].map((item) =>
-          liveResultToCardBusiness(item, townSlug, areaSlugById),
+          liveResultToCardBusiness(item, townSlug, areaSlugById)
         )
       : searchTownBusinesses(townSlug, {});
 

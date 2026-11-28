@@ -74,7 +74,7 @@ export function Step1Identity({
         setValues((p) => ({ ...p, primaryCategoryId: res.id }));
       } else if (!values.primaryCategoryId) {
         const fallback = categories.find(
-          (c) => c.slug.includes("other") || c.name_en.toLowerCase().includes("other"),
+          (c) => c.slug.includes("other") || c.name_en.toLowerCase().includes("other")
         );
         if (fallback) {
           setValues((p) => ({ ...p, primaryCategoryId: fallback.id }));

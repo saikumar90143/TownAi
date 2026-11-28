@@ -124,7 +124,7 @@ export function SponsoredManager() {
   const [title, setTitle] = useState("");
   const [startsAt, setStartsAt] = useState(() => new Date().toISOString().slice(0, 16));
   const [endsAt, setEndsAt] = useState(() =>
-    new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString().slice(0, 16),
+    new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString().slice(0, 16)
   );
   const [replaceExisting, setReplaceExisting] = useState(false);
   const [allowParentFallback, setAllowParentFallback] = useState(false);
@@ -133,20 +133,14 @@ export function SponsoredManager() {
   // History modal/panel
   const [history, setHistory] = useState<CampaignHistoryResponse | null>(null);
 
-  const rootCategories = useMemo(
-    () => categories.filter((c) => !c.parent_id),
-    [categories],
-  );
+  const rootCategories = useMemo(() => categories.filter((c) => !c.parent_id), [categories]);
   const subcategories = useMemo(
     () => categories.filter((c) => c.parent_id && c.parent_id === categoryId),
-    [categories, categoryId],
+    [categories, categoryId]
   );
 
   useEffect(() => {
-    Promise.all([
-      merchantFetch<TownRef[]>("/towns"),
-      merchantFetch<CategoryRef[]>("/categories"),
-    ])
+    Promise.all([merchantFetch<TownRef[]>("/towns"), merchantFetch<CategoryRef[]>("/categories")])
       .then(([tList, cList]) => {
         setTowns(tList);
         setCategories(cList);
@@ -154,7 +148,9 @@ export function SponsoredManager() {
         const firstRoot = cList.find((c) => !c.parent_id) ?? cList[0];
         if (firstRoot) setCategoryId(firstRoot.id);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load reference data."));
+      .catch((err) =>
+        setError(err instanceof Error ? err.message : "Failed to load reference data.")
+      );
   }, []);
 
   const refreshBoard = useCallback(async () => {
@@ -170,7 +166,7 @@ export function SponsoredManager() {
       const [boardRes, eligRes] = await Promise.all([
         merchantFetch<PositionBoardResponse>(`/admin/sponsored/positions?${qs.toString()}`),
         merchantFetch<EligibleBusinessDTO[]>(
-          `/admin/sponsored/eligible-businesses?${eqs.toString()}`,
+          `/admin/sponsored/eligible-businesses?${eqs.toString()}`
         ),
       ]);
       setBoard(boardRes);
@@ -226,7 +222,7 @@ export function SponsoredManager() {
 
   async function handleSlotAction(
     placementId: string,
-    nextStatus: "active" | "paused" | "cancelled",
+    nextStatus: "active" | "paused" | "cancelled"
   ) {
     setError(null);
     setSuccessMsg(null);
@@ -245,7 +241,7 @@ export function SponsoredManager() {
   async function handleOpenHistory(campaignId: string) {
     try {
       const h = await merchantFetch<CampaignHistoryResponse>(
-        `/admin/sponsored/campaigns/${campaignId}/history`,
+        `/admin/sponsored/campaigns/${campaignId}/history`
       );
       setHistory(h);
     } catch (err) {
@@ -346,9 +342,7 @@ export function SponsoredManager() {
                   {STATUS_LABEL[slot.slot_status]}
                 </span>
               </div>
-              <CardTitle className="mt-2 text-sm">
-                {slot.business_name ?? "Open Slot"}
-              </CardTitle>
+              <CardTitle className="mt-2 text-sm">{slot.business_name ?? "Open Slot"}</CardTitle>
               {slot.campaign_title && (
                 <CardDescription className="truncate text-xs">
                   {slot.campaign_title}
@@ -434,9 +428,7 @@ export function SponsoredManager() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Assign Sponsored Position</CardTitle>
-            <CardDescription>
-              Schedule a paid, eligible business into Position 1–5.
-            </CardDescription>
+            <CardDescription>Schedule a paid, eligible business into Position 1–5.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={(e) => void handleAssign(e)} className="space-y-4">
@@ -638,7 +630,10 @@ export function SponsoredManager() {
             </div>
             <ul className="divide-y rounded-lg border text-xs">
               {history.audit_logs.map((log) => (
-                <li key={log.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5">
+                <li
+                  key={log.id}
+                  className="flex flex-wrap items-center justify-between gap-2 p-2.5"
+                >
                   <div>
                     <span className="font-semibold text-slate-800">{log.action}</span>
                     {log.reason && <span className="ml-2 text-slate-600">— {log.reason}</span>}

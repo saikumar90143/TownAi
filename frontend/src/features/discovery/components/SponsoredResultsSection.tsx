@@ -16,11 +16,7 @@ interface SponsoredResultsSectionProps {
   townSlug: string;
 }
 
-export function SponsoredResultsSection({
-  items,
-  locale,
-  townSlug,
-}: SponsoredResultsSectionProps) {
+export function SponsoredResultsSection({ items, locale, townSlug }: SponsoredResultsSectionProps) {
   useEffect(() => {
     if (items.length === 0) return;
     trackAnalyticsEvents(
@@ -34,7 +30,7 @@ export function SponsoredResultsSection({
           position: item.placement_position ?? 0,
           town: townSlug,
         },
-      })),
+      }))
     );
   }, [items, locale, townSlug]);
 
@@ -60,12 +56,12 @@ export function SponsoredResultsSection({
           const desc = pickLocalized(
             biz.short_description_en ?? "",
             biz.short_description_te ?? undefined,
-            locale,
+            locale
           );
           const landmark = pickLocalized(
             biz.landmark_en ?? "",
             biz.landmark_te ?? undefined,
-            locale,
+            locale
           );
           const href = `/${locale}/${townSlug}/b/${biz.slug}`;
           return (

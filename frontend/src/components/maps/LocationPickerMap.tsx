@@ -54,7 +54,7 @@ export function LocationPickerMap({
           merchantFetch<ReverseGeocodeResponse>(`/maps/reverse-geocode?lat=${lat}&lng=${lng}`),
           townId
             ? merchantFetch<PointValidationResponse>(
-                `/maps/towns/${townId}/validate-point?lat=${lat}&lng=${lng}`,
+                `/maps/towns/${townId}/validate-point?lat=${lat}&lng=${lng}`
               )
             : Promise.resolve(null),
         ]);
@@ -77,7 +77,7 @@ export function LocationPickerMap({
         setFallbackManual(true);
       }
     },
-    [townId, onAddressDetected, onValidationChange],
+    [townId, onAddressDetected, onValidationChange]
   );
 
   const selectPoint = useCallback(
@@ -92,7 +92,7 @@ export function LocationPickerMap({
       }
       void inspectCoordinates(rounded.lat, rounded.lng);
     },
-    [onChange, inspectCoordinates],
+    [onChange, inspectCoordinates]
   );
 
   // Initialize Leaflet map client-side
@@ -185,7 +185,7 @@ export function LocationPickerMap({
         setLocating(false);
         setGeoError("Location permission denied. Search or drag the pin on the map instead.");
       },
-      { enableHighAccuracy: true, timeout: 10000 },
+      { enableHighAccuracy: true, timeout: 10000 }
     );
   }
 
@@ -206,12 +206,25 @@ export function LocationPickerMap({
             aria-label="Search map location"
           />
         </div>
-        <Button type="button" variant="outline" onClick={() => void handleSearch()} disabled={searching}>
-          {searching ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Search className="mr-1.5 h-4 w-4" />}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => void handleSearch()}
+          disabled={searching}
+        >
+          {searching ? (
+            <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+          ) : (
+            <Search className="mr-1.5 h-4 w-4" />
+          )}
           Search
         </Button>
         <Button type="button" variant="outline" onClick={handleDetectLocation} disabled={locating}>
-          {locating ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Crosshair className="mr-1.5 h-4 w-4" />}
+          {locating ? (
+            <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+          ) : (
+            <Crosshair className="mr-1.5 h-4 w-4" />
+          )}
           Use Current Location
         </Button>
       </div>

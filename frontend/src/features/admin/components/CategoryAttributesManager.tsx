@@ -97,7 +97,7 @@ export function CategoryAttributesManager() {
     if (!categoryId) return;
     try {
       const data = await merchantFetch<CategoryAttributeRef[]>(
-        `/categories/${categoryId}/attributes`,
+        `/categories/${categoryId}/attributes`
       );
       setAttributes(data);
     } catch (err) {
@@ -204,7 +204,10 @@ export function CategoryAttributesManager() {
           <CardTitle className="text-base">Add New Category or Subcategory</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={(e) => void handleCreateCategory(e)} className="grid gap-3 sm:grid-cols-4">
+          <form
+            onSubmit={(e) => void handleCreateCategory(e)}
+            className="grid gap-3 sm:grid-cols-4"
+          >
             <Input
               value={newCatNameEn}
               onChange={(e) => setNewCatNameEn(e.target.value)}
@@ -241,8 +244,8 @@ export function CategoryAttributesManager() {
         <CardHeader>
           <CardTitle className="text-base">Add Attribute to Category</CardTitle>
           <CardDescription>
-            Examples: Dine-in (boolean), Home delivery (boolean), Seating capacity (number),
-            Pricing model (select).
+            Examples: Dine-in (boolean), Home delivery (boolean), Seating capacity (number), Pricing
+            model (select).
           </CardDescription>
         </CardHeader>
         <CardContent>

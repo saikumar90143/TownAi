@@ -87,9 +87,7 @@ export function Step2LocationMap({
             <input
               type="checkbox"
               checked={values.hasPhysicalPremises}
-              onChange={(e) =>
-                setValues((p) => ({ ...p, hasPhysicalPremises: e.target.checked }))
-              }
+              onChange={(e) => setValues((p) => ({ ...p, hasPhysicalPremises: e.target.checked }))}
               className="h-4 w-4 accent-teal-600"
             />
             Customers visit my physical shop, clinic, or office
@@ -175,7 +173,7 @@ export function Step2LocationMap({
                     setValues((p) => ({
                       ...p,
                       serviceAreas: p.serviceAreas.map((item, i) =>
-                        i === idx ? { ...item, areaId: e.target.value } : item,
+                        i === idx ? { ...item, areaId: e.target.value } : item
                       ),
                     }))
                   }
@@ -198,7 +196,7 @@ export function Step2LocationMap({
                     setValues((p) => ({
                       ...p,
                       serviceAreas: p.serviceAreas.map((item, i) =>
-                        i === idx ? { ...item, radiusKm: e.target.value } : item,
+                        i === idx ? { ...item, radiusKm: e.target.value } : item
                       ),
                     }))
                   }
@@ -211,7 +209,7 @@ export function Step2LocationMap({
                     setValues((p) => ({
                       ...p,
                       serviceAreas: p.serviceAreas.map((item, i) =>
-                        i === idx ? { ...item, notes: e.target.value } : item,
+                        i === idx ? { ...item, notes: e.target.value } : item
                       ),
                     }))
                   }
