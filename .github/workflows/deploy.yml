@@ -1,0 +1,82 @@
+name: Deploy (Staging First, Manual Production Gate)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: "Promote verified staging release to production (requires environment approval)"
+        required: true
+        type: boolean
+        default: false
+      release_sha:
+        description: "Git SHA / image tag to promote"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  verify_and_build:
+    name: Verify Security & Build Immutable Images
+    uses: ./.github/workflows/ci.yml
+
+  deploy_staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: [verify_and_build]
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run database migrations (staging)
+        run: |
+          echo "Applying Alembic migrations against staging target..."
+          # Replace with target orchestrator command (e.g. ECS task / SSH / kubectl job)
+          # alembic upgrade head
+      - name: Deploy containers to staging
+        run: |
+          echo "Deploying SHA=${GITHUB_SHA} to staging..."
+      - name: Verify staging readiness & smoke checks
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
+        run: |
+          if [ -n "$STAGING_URL" ]; then
+            curl -fsS "${STAGING_URL}/api/v1/health/ready"
+            curl -fsS "${STAGING_URL}/robots.txt" > /dev/null
+            curl -fsS "${STAGING_URL}/sitemap.xml" > /dev/null
+          else
+            echo "STAGING_URL not configured yet; skipping live smoke probe."
+          fi
+
+  deploy_production:
+    name: Deploy to Production (Explicit Approval Required)
+    runs-on: ubuntu-latest
+    needs: [deploy_staging]
+    # Never auto-deploy to production on push; require explicit workflow_dispatch + GitHub Environment reviewers
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_production == true
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre-deploy production backup checkpoint
+        run: |
+          echo "Triggering pre-release PostgreSQL backup via ops/scripts/backup_postgres.sh..."
+      - name: Run database migrations (production)
+        run: |
+          echo "Running reversible Alembic upgrade head on production..."
+      - name: Roll out immutable production images
+        run: |
+          echo "Deploying release=${{ inputs.release_sha || github.sha }} to production..."
+      - name: Post-deploy production readiness check
+        env:
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          if [ -n "$PRODUCTION_URL" ]; then
+            curl -fsS "${PRODUCTION_URL}/api/v1/health/ready"
+          fi
